@@ -1,0 +1,42 @@
+---
+import direct from '../../content/people/ada.png';
+import { Image } from 'astro:assets';
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { getCollection } from 'astro:content';
+
+export const getStaticPaths = (async () =>
+  (await getCollection('people')).map((person) => ({
+    params: { slug: person.id },
+    props: { person },
+  }))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { person } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{person.data.name}</title>
+  </head>
+  <body>
+    <h1>{person.data.name}</h1>
+    <Image
+      src={person.data.avatar}
+      alt="Fixture avatar"
+      width={64}
+      widths={[32, 64, 96]}
+      sizes="64px"
+      format="webp"
+    />
+    <Image
+      src={direct}
+      alt="Direct control"
+      width={64}
+      widths={[32, 64, 96]}
+      sizes="64px"
+      format="webp"
+    />
+    <p>End of SOUR-10648 fixture page</p>
+  </body>
+</html>

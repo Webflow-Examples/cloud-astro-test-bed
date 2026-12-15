@@ -1,0 +1,6 @@
+{
+  "name": "sour-10648-astro-fixture",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2025-04-15",
+  "compatibility_flags": ["nodejs_compat"]
+}
