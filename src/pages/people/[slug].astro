@@ -1,5 +1,6 @@
 ---
 import direct from '../../content/people/ada.png';
+import directSvg from '../../content/people/avatar.svg';
 import { Image } from 'astro:assets';
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { getCollection } from 'astro:content';
@@ -36,6 +37,13 @@ const { person } = Astro.props;
       widths={[32, 64, 96]}
       sizes="64px"
       format="webp"
+    />
+    <Image
+      src={directSvg}
+      alt="Direct SVG control"
+      width={64}
+      widths={[32, 64, 96]}
+      sizes="64px"
     />
     <p>End of SOUR-10648 fixture page</p>
   </body>
