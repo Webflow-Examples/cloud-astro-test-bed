@@ -1,0 +1,19 @@
+---
+import { getCollection } from "astro:content";
+import Img from "@/components/media/Img.astro";
+
+export async function getStaticPaths() {
+  const people = await getCollection("people");
+  return people.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<html lang="en">
+  <body>
+    <h1>{entry.data.name}</h1>
+    <Img src={entry.data.avatar} alt="Lumos collection avatar" variant="constrained" width={64} sizes="64px" />
+    <p>End of Lumos smoke page</p>
+  </body>
+</html>
